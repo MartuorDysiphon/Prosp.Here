@@ -33,10 +33,7 @@ const Blog = () => {
     <section id="blog" className={styles.blogWrap}>
       <div className="container">
         <div className={styles.blogHeader}>
-          <div className={styles.labelTag}>
-            <i className="fas fa-pen-fancy"></i> Latest Article
-          </div>
-          <h1 className={styles.blogTitle}>Blog</h1>
+          <h2 className={styles.blogTitle}>Blog</h2>
           <p className={styles.blogSubtitle}>
             Tips and advice for your financial journey
           </p>
@@ -44,7 +41,7 @@ const Blog = () => {
 
         <div className={styles.postCard} onClick={openPostModal}>
           <div className={styles.postImage}>
-            <img src={blogPost.image} alt={blogPost.title} />
+            <img src={blogPost.image} alt={blogPost.title} loading="lazy" decoding="async" />
           </div>
           <div className={styles.postContent}>
             <div className={styles.postMeta}>

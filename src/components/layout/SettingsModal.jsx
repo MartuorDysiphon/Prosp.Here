@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
+import { useUser, useClerk } from '@clerk/clerk-react';
 import styles from './SettingsModal.module.css';
 
 const SettingsModal = ({ isOpen, onClose }) => {
   const { user, isLoaded } = useUser();
+  const { signOut } = useClerk();
   const [isEditing, setIsEditing] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [formData, setFormData] = useState({
@@ -268,7 +269,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
         </div>
 
         <div className={styles.modalFooter}>
-          <button className={styles.signOutBtn} onClick={() => user?.signOut()}>
+          <button className={styles.signOutBtn} onClick={() => signOut()}>
             <i className="fas fa-sign-out-alt"></i>
             Sign Out
           </button>

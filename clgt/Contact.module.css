@@ -1,0 +1,95 @@
+.contactWrap {
+  background: #fff;
+}
+
+.contactInner {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3rem);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.formGroup { margin-bottom: 1rem; }
+
+.formGroup input,
+.formGroup textarea,
+.formGroup select {
+  width: 100%;
+  padding: .85rem 1.1rem;
+  font-size: .89rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: var(--transition);
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus,
+.formGroup select:focus {
+  border-color: var(--brand);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(224, 90, 16, .1);
+}
+
+.formGroup textarea { resize: vertical; min-height: 130px; }
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder { color: var(--muted); }
+
+.contactChannels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .7rem;
+  margin-top: 1.8rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.contactChannels a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: .55rem 1.1rem;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border-strong);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.contactChannels a:hover { border-color: var(--ink); color: var(--ink); }
+
+.feedbackSuccess {
+  background: #ecf7ef;
+  border: 1px solid #bfe3cd;
+  color: #1d6b40;
+  border-radius: var(--radius-md);
+  padding: .8rem 1rem;
+  font-size: .84rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.feedbackError {
+  background: #fdf0ea;
+  border: 1px solid #f3c4ab;
+  color: #a4441c;
+  border-radius: var(--radius-md);
+  padding: .8rem 1rem;
+  font-size: .84rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+@media (max-width: 600px) {
+  .contactInner { padding: 1.4rem; }
+}

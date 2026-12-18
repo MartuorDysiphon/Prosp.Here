@@ -1,441 +1,88 @@
 .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 900;
-  background: rgba(255, 255, 255, 0);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: box-shadow .3s;
+  position: sticky; top: 0; z-index: 900;
+  background-color: rgba(255, 255, 255, 0.199);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color .25s ease;
+}
+.navbar.scrolled { border-bottom-color: var(--border); }
+
+.navInner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+  height: var(--nav-h); gap: 1rem;
 }
 
-.navbar.scrolled {
-  box-shadow: var(--shadow-md);
-}
+.logoImg { height: 30px; width: auto; border-radius: 6px; }
 
-.navContainer {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: .9rem clamp(1.2rem, 4vw, 2.5rem);
-  gap: 1rem;
-}
-
-.logoImg {
-  height: 42px;
-  width: auto;
-  border-radius: 10px;
-}
-
-.navLinks {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.2rem, 2.5vw, 2rem);
-}
+.navLinks { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.6rem); }
 
 .navLinks a {
-  font-size: .875rem;
-  font-weight: 500;
-  color: #000;
-  transition: var(--transition);
-  position: relative;
+  text-decoration: none; font-size: .8rem; font-weight: 500;
+  color: var(--ink); position: relative; padding: .25rem 0;
+  transition: color .2s ease;
 }
-
 .navLinks a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--brand);
-  transform: scaleX(0);
-  transition: transform .2s;
+  content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 1.5px;
+  background: var(--brand); transform: scaleX(0); transform-origin: right;
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
 }
-
-.navLinks a:hover {
-  color: var(--brand);
-}
-
+.navLinks a:hover { color: var(--ink); }
 .navLinks a:hover::after,
-.navLinks a.active::after {
-  transform: scaleX(1);
-}
+.navLinks a.active::after { transform: scaleX(1); transform-origin: left; }
+.navLinks a.active { color: var(--brand); font-weight: 600; }
 
-.navLinks a.active {
-  color: var(--brand);
-}
-
-.hamburger {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--brand);
-  padding: .3rem;
-}
-
-.mobileMenu {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(85vw, 320px);
-  height: 100vh;
-  background: var(--white);
-  z-index: 1100;
-  padding: 5.5rem 2rem 3rem;
-  transform: translateX(100%);
-  transition: transform .35s cubic-bezier(.4, 0, .2, 1);
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  box-shadow: var(--shadow-lg);
-}
-
-.mobileMenu.open {
-  transform: translateX(0);
-}
-
-.mobileMenu a {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #000;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  transition: var(--transition);
-}
-
-.mobileMenu a:hover {
-  color: var(--brand);
-  padding-left: .5rem;
-}
-
-.closeMenu {
-  position: absolute;
-  top: 1.2rem;
-  right: 1.5rem;
-  background: var(--cream);
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 1rem;
-  color: var(--forest-mid);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-}
-
-.closeMenu:hover {
-  background: var(--brand);
-  color: white;
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 31, 26, .45);
-  backdrop-filter: blur(4px);
-  z-index: 1050;
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s;
-}
-
-.overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-@media (max-width: 860px) {
-  .navLinks {
-    display: none;
-  }
-  .hamburger {
-    display: flex;
-    align-items: center;
-  }
-}
-
-/* Add to existing Navbar.module.css */
-
-.authSection {
-  display: flex;
-  align-items: center;
-}
+.authSection { display: flex; align-items: center; }
 
 .signInBtn {
-  background: transparent;
-  border: 1.5px solid #000;
-  border-radius: var(--radius-xl);
-  padding: 0.5rem 1.2rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #000;
-  cursor: pointer;
-  transition: var(--transition);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  background: var(--ink); border: none; border-radius: var(--radius-xl);
+  padding: .45rem 1.05rem; font-size: .78rem; font-weight: 600; color: #fff;
+  cursor: pointer; transition: var(--transition, all .2s ease);
+  font-family: var(--font-body);
 }
+.signInBtn:hover { background: var(--brand); }
 
-.signInBtn:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-  background: rgba(232, 133, 0, 0.05);
+.hamburger { display: none; background: none; border: none; font-size: 1.05rem; color: var(--ink); cursor: pointer; }
+
+.mobileMenu {
+  position: fixed; inset: 0 0 0 auto; width: min(85vw, 300px); height: 100dvh;
+  background: #fff; z-index: 1100; padding: 4.5rem 1.5rem 2rem;
+  transform: translateX(100%); transition: transform .35s cubic-bezier(.22,1,.36,1);
+  display: flex; flex-direction: column; overflow-y: auto;
+  border-left: 1px solid var(--border);
 }
-
-.mobileAuthDivider {
-  height: 1px;
-  background: var(--border);
-  margin: 1rem 0;
+.mobileMenu.open { transform: translateX(0); }
+.mobileMenu > a {
+  font-size: .9rem; font-weight: 500; color: var(--ink);
+  padding: .85rem 0; border-bottom: 1px solid var(--border);
+  text-decoration: none;
 }
+.mobileMenu > a:hover { color: var(--brand); }
 
-.mobileUserInfo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.8rem;
-  background: var(--cream);
-  border-radius: var(--radius-md);
-  margin: 1rem 0;
+.closeMenu {
+  position: absolute; top: .9rem; right: 1.1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  width: 34px; height: 34px; border-radius: 50%; font-size: .85rem;
+  color: var(--ink); cursor: pointer;
 }
-
-.mobileUserAvatar {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: white;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+.overlay {
+  position: fixed; inset: 0; background: rgba(23,43,37,.4);
+  z-index: 1050; opacity: 0; visibility: hidden; transition: .3s;
 }
+.overlay.active { opacity: 1; visibility: visible; }
 
-.mobileUserAvatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.mobileAuthDivider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+.mobileGhostBtn, .mobileSolidBtn {
+  width: 100%; padding: .7rem; border-radius: var(--radius-md);
+  font-size: .82rem; font-weight: 600; cursor: pointer; margin-bottom: .5rem;
+  font-family: var(--font-body); display: flex; align-items: center; justify-content: center; gap: .5rem;
 }
+.mobileGhostBtn { background: transparent; border: 1.5px solid var(--border-strong); color: var(--ink); }
+.mobileSolidBtn { background: var(--brand); border: none; color: #fff; }
 
-.mobileUserAvatar span {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--brand);
-}
-
-.mobileUserInfo div:last-child {
-  flex: 1;
-}
-
-.mobileUserInfo strong {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--forest);
-  margin-bottom: 0.2rem;
-}
-
-.mobileUserInfo span {
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-
-.mobileSignInBtn,
-.mobileSignUpBtn,
-.mobileLogoutBtn {
-  width: 100%;
-  padding: 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-bottom: 0.8rem;
-}
-
-.mobileSignInBtn {
-  background: transparent;
-  border: 1.5px solid var(--brand);
-  color: var(--brand);
-}
-
-.mobileSignInBtn:hover {
-  background: var(--brand);
-  color: white;
-}
-
-.mobileSignUpBtn {
-  background: var(--brand);
-  border: none;
-  color: white;
-}
-
-.mobileSignUpBtn:hover {
-  background: var(--brand-deep);
-}
-
-.mobileLogoutBtn {
-  background: transparent;
-  border: 1.5px solid var(--border);
-  color: var(--ink-light);
-}
-
-.mobileLogoutBtn:hover {
-  border-color: #dc2626;
-  color: #dc2626;
-}
-
-@media (max-width: 860px) {
-  .authSection {
-    display: none;
-  }
-}
-
-
-/* Add to existing Navbar.module.css - ensure auth section is visible on mobile */
-
-/* Mobile menu styles - make sure auth buttons appear */
-.mobileAuthDivider {
-  height: 1px;
-  background: var(--border);
-  margin: 1rem 0;
-}
-
-.mobileUserInfo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.8rem;
-  background: var(--cream);
-  border-radius: var(--radius-md);
-  margin: 1rem 0;
-}
-
-.mobileUserAvatar {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: white;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.mobileUserAvatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.mobileUserAvatar span {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--brand);
-}
-
-.mobileUserInfo div:last-child {
-  flex: 1;
-}
-
-.mobileUserInfo strong {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--forest);
-  margin-bottom: 0.2rem;
-}
-
-.mobileUserInfo span {
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-
-.mobileSettingsBtn {
-  width: 100%;
-  padding: 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-bottom: 0.8rem;
-  background: transparent;
-  border: 1.5px solid var(--border);
-  color: var(--ink-light);
-}
-
-.mobileSettingsBtn:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-  background: rgba(232, 133, 0, 0.05);
-}
-
-.mobileSignInBtn,
-.mobileSignUpBtn,
-.mobileLogoutBtn {
-  width: 100%;
-  padding: 0.9rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-bottom: 0.8rem;
-}
-
-.mobileSignInBtn {
-  background: transparent;
-  border: 1.5px solid var(--brand);
-  color: var(--brand);
-}
-
-.mobileSignInBtn:hover {
-  background: var(--brand);
-  color: white;
-}
-
-.mobileSignUpBtn {
-  background: var(--brand);
-  border: none;
-  color: white;
-}
-
-.mobileSignUpBtn:hover {
-  background: var(--brand-deep);
-}
-
-.mobileLogoutBtn {
-  background: transparent;
-  border: 1.5px solid var(--border);
-  color: var(--ink-light);
-}
-
-.mobileLogoutBtn:hover {
-  border-color: #dc2626;
-  color: #dc2626;
-}
-
-/* Make auth section visible on mobile - but we show it in mobile menu instead */
-@media (max-width: 860px) {
-  .authSection {
-    display: none; /* Hide on mobile, show in mobile menu instead */
-  }
+@media (max-width: 900px) {
+  .navLinks, .authSection { display: none; }
+  .hamburger { display: block; }
 }

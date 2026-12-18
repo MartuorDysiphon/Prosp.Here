@@ -1,176 +1,279 @@
 .hero {
-  background-image: url(../../assets/bg.png);
-  background-size: cover;
-  background-position: center;
   position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: #fff;
-}
-
-.heroBgPattern {
-  position: absolute;
-  inset: 0;
-  background-image: url(../../assets/bg.png);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.45;
-  z-index: 0;}
-
-.heroGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  padding: clamp(3rem, 6vw, 5rem) 0;
-  position: relative;
-  z-index: 1;
-}
-
-.heroContent {
-  max-width: 580px;
-}
-
-.heroContent h1 {
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  line-height: 1.1;
-  color: var(--forest);
-  margin-bottom: 1.4rem;
-  letter-spacing: -.03em;
-}
-
-.heroHighlight {
-  color: var(--brand);
-}
-
-.heroDescription {
-  font-size: clamp(.95rem, 1.5vw, 1.08rem);
-  color: #000;
-  max-width: 500px;
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-.heroCtas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .9rem;
-  margin-bottom: 2.5rem;
-}
-
-.heroStats {
-  display: flex;
-  gap: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.statItem {
-  text-align: center;
-}
-
-.statNumber {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  color: var(--brand);
-  line-height: 1;
-}
-
-.statLabel {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: .2rem;
-}
-
-.heroVisualWrap {
-  position: relative;
-  height: clamp(380px, 55vw, 580px);
-}
-
-.heroVisual {
-  width: 100%;
-  height: 100%;
-  background: url('../../assets/road.png') center/cover;
-  overflow: hidden;
-  position: relative;
-}
-
-.heroVisual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.heroFloatCard {
-  position: absolute;
-  bottom: 2rem;
-  left: -1.5rem;
-  background: var(--white);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.4rem;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  max-width: 220px;
-  animation: float 4s ease-in-out infinite;
-}
-
-.heroFloatCard .icon {
-  width: 40px;
-  height: 40px;
-  background: rgb(255, 255, 255);
-  border: 1px solid #000;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000;
-  font-size: 1.1rem;
-  flex-shrink: 0;
+
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    calc(var(--nav-h) + clamp(48px, 6vw, 80px))
+    0
+    clamp(40px, 5vw, 64px);
+
+  background-image: url(../../assets/bg.png);
+  background-position: center;
+  background-size: cover;
 }
 
-.heroFloatCard .text {
-  font-size: .78rem;
-  line-height: 1.4;
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 26, 21, 0.78) 0%,
+    rgba(12, 26, 21, 0.5) 45%,
+    rgba(12, 26, 21, 0.12) 100%
+  );
 }
 
-.heroFloatCard .text strong {
+.hero > :global(.container) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.heroCopy {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.title {
+  margin: 8px 0 16px;
+
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  overflow-wrap: break-word;
+}
+
+.description {
+  max-width: 46ch;
+  margin: 0 0 26px;
+
+  font-size: 15px;
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.ctas :global(.btn-primary) {
+  background: var(--brand);
+  box-shadow: 0 8px 20px -8px rgba(223, 122, 16, 0.7);
+}
+
+.ctas :global(.btn-primary):hover {
+  background: var(--brand-deep);
+}
+
+.ctas :global(.btn-outline) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.ctas :global(.btn-outline):hover {
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
+}
+
+.heroVisual {
+  position: relative;
+  overflow: hidden;
+
+  aspect-ratio: 4 / 3.4;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+}
+
+.heroVisual img {
   display: block;
-  font-size: .85rem;
-  color: var(--forest);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.floatChip {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 32px);
+  padding: 8px 15px;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
 }
 
-@media (max-width: 860px) {
+.floatChip i {
+  font-size: 13px;
+  color: var(--brand);
+}
+
+@media (max-width: 1024px) {
   .heroGrid {
-    grid-template-columns: 1fr;
+    gap: 36px;
   }
-  .heroVisualWrap {
-    height: clamp(240px, 60vw, 400px);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 40px);
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 26, 21, 0.78) 0%,
+      rgba(12, 26, 21, 0.62) 60%,
+      rgba(12, 26, 21, 0.4) 100%
+    );
+  }
+  
+  .heroVisual {
     order: -1;
   }
-  .heroFloatCard {
-    left: .5rem;
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .description {
+    max-width: 56ch;
+  }
+
+  .ctas {
+    margin-bottom: 0;
+  }
+
+  .heroVisual {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 16 / 10;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 600px) {
-  .heroStats {
-    gap: 1.2rem;
+  .hero {
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 36px;
   }
-  .statNumber {
-    font-size: 1.8rem;
+
+  .heroGrid {
+    gap: 28px;
+  }
+
+  .heroVisual {
+    order: -1;
+  }
+
+  .heroCopy {
+    font-size: 13px;
+  }
+
+  .title {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -0.5px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .ctas > * {
+    flex: 1 1 auto;
+  }
+
+  .heroVisual {
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .description {
+    margin-bottom: 22px;
+  }
+
+  .ctas {
+    flex-direction: column;
+  }
+
+  .ctas > * {
+    width: 100%;
+  }
+
+  .floatChip {
+    bottom: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .heroGrid {
+    gap: 24px;
+  }
+
+  .heroCopy {
+    font-size: 12px;
+  }
+
+  .title {
+    margin-bottom: 12px;
+    font-size: 27px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .heroVisual {
+    aspect-ratio: 1 / 0.85;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 16px);
+    padding-bottom: 24px;
   }
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  saSubjectsList, 
+import {
+  saSubjectsList,
   determineEligibility,
   getLevel,
   getUniversityWebsite,
@@ -29,42 +29,31 @@ const Compass = () => {
   };
 
   const addSubject = () => {
-    if (subjects.length < 12) {
-      setSubjects([...subjects, { name: '', percent: '' }]);
-    } else {
-      alert('Maximum 12 subjects allowed.');
-    }
+    if (subjects.length < 12) setSubjects([...subjects, { name: '', percent: '' }]);
+    else alert('Maximum 12 subjects allowed.');
   };
 
   const removeSubject = (index) => {
-    if (subjects.length > 4) {
-      const newSubjects = subjects.filter((_, i) => i !== index);
-      setSubjects(newSubjects);
-    } else {
-      alert('You need at least 4 subjects.');
-    }
+    if (subjects.length > 4) setSubjects(subjects.filter((_, i) => i !== index));
+    else alert('You need at least 4 subjects.');
   };
 
   const checkEligibility = () => {
     const validSubjects = subjects.filter(
       s => s.name && s.percent && parseFloat(s.percent) >= 0 && parseFloat(s.percent) <= 100
     );
-    
     if (validSubjects.length < 4) {
       alert('Please enter at least 4 valid subjects with percentages.');
       return;
     }
-
     const subjectsWithPercent = validSubjects.map(s => ({
       name: s.name,
       percent: parseFloat(s.percent),
       level: getLevel(parseFloat(s.percent))
     }));
-
     const eligibility = determineEligibility(subjectsWithPercent);
     setResult({ ...eligibility, subjectDetails: subjectsWithPercent });
     setShowResult(true);
-    
     setTimeout(() => {
       document.getElementById('resultTable')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 100);
@@ -79,17 +68,13 @@ const Compass = () => {
       { name: '', percent: '' },
       { name: '', percent: '' },
     ]);
-    setShowResult(false);
-    setResult(null);
-    setSelectedCourse(null);
-    setShowModal(false);
+    setShowResult(false); setResult(null);
+    setSelectedCourse(null); setShowModal(false);
   };
 
   const handleUniversityClick = (uniName) => {
     const website = getUniversityWebsite(uniName);
-    if (website) {
-      window.open(website, '_blank', 'noopener noreferrer');
-    }
+    if (website) window.open(website, '_blank', 'noopener noreferrer');
   };
 
   const handleCourseClick = (courseName) => {
@@ -98,65 +83,44 @@ const Compass = () => {
     setShowModal(true);
   };
 
-  const closeModal = () => {
-    setShowModal(false);
-    setSelectedCourse(null);
-  };
+  const closeModal = () => { setShowModal(false); setSelectedCourse(null); };
 
   return (
-    <section id="compass" className={`${styles.compassWrap} section-wrap`}>
+    <section id="compass" className="section-wrap">
       <div className="container">
         <div className={styles.header}>
-          <div className="label-tag">
-            <i className="fas fa-compass"></i> University Tool
-          </div>
+          <span className="eyebrow">The tool</span>
           <h2 className="section-heading">Varsity Compass</h2>
-          <p className="section-sub">
-            Discover which South African universities and qualifications match your profile.
-          </p>
+          <p className="section-sub">Discover which South African universities and qualifications match your profile. Everything runs in your browser, nothing is stored.</p>
         </div>
 
-        <div className={styles.compassInner}>
+        <div className={styles.card}>
           <div className={styles.subjectsGrid}>
             {subjects.map((subject, idx) => (
               <div key={idx} className={styles.subjectGroup}>
                 <div className={styles.subjectHeader}>
                   <label>Subject {idx + 1}</label>
                   {subjects.length > 4 && (
-                    <button 
-                      type="button" 
-                      className={styles.removeBtn}
-                      onClick={() => removeSubject(idx)}
-                      aria-label="Remove subject"
-                    >
+                    <button type="button" className={styles.removeBtn}
+                      onClick={() => removeSubject(idx)} aria-label="Remove subject">
                       <i className="fas fa-times"></i>
                     </button>
                   )}
                 </div>
-                <select
-                  value={subject.name}
+                <select value={subject.name}
                   onChange={(e) => handleSubjectChange(idx, 'name', e.target.value)}
-                  className={styles.subjectSelect}
-                >
+                  className={styles.subjectSelect}>
                   <option value="">Select subject</option>
-                  {saSubjectsList.map(s => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
+                  {saSubjectsList.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
-                <input
-                  type="number"
-                  placeholder="Final percentage 0 to 100"
-                  min="0"
-                  max="100"
-                  step="0.5"
+                <input type="number" placeholder="Final % (0–100)" min="0" max="100" step="0.5"
                   value={subject.percent}
                   onChange={(e) => handleSubjectChange(idx, 'percent', e.target.value)}
-                  className={styles.subjectPercent}
-                />
+                  className={styles.subjectPercent} />
               </div>
             ))}
           </div>
-          
+
           <div className={styles.actionButtons}>
             <button onClick={addSubject} className="btn-outline">
               <i className="fas fa-plus-circle"></i> Add subject
@@ -172,87 +136,61 @@ const Compass = () => {
           </div>
 
           {showResult && result && (
-            <div id="resultTable" className={`${styles.resultsCard} reveal visible`}>
-              {/* Subject Results Table */}
+            <div id="resultTable" className={styles.results}>
               <div className={styles.tableSection}>
-                <h3>
-                  <i className="fas fa-table-list"></i> Your subject results
-                </h3>
+                <h3><i className="fas fa-table-list"></i> Your subject results</h3>
                 <div className={styles.tableWrapper}>
                   <table className={styles.resultsTable}>
                     <thead>
-                      <tr>
-                        <th>Subject</th>
-                        <th>Percentage</th>
-                        <th>Level</th>
-                      </tr>
+                      <tr><th>Subject</th><th>Percentage</th><th>Level</th></tr>
                     </thead>
                     <tbody>
                       {result.subjectDetails.map((subject, idx) => (
                         <tr key={idx}>
                           <td>{subject.name}</td>
                           <td>{subject.percent}%</td>
-                          <td>
-                            <span className={styles.levelBadge}>
-                              {subject.level}
-                            </span>
-                          </td>
+                          <td><span className={styles.levelBadge}>{subject.level}</span></td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
                 <div className={styles.apsSummary}>
-                  <span className={styles.apsLabel}>Total APS:</span>
-                  <span className={styles.apsValue}>{result.aps} points</span>
-                  <span className={styles.apsNote}>Based on 7 level system</span>
+                  <span className={styles.apsLabel}>Total APS</span>
+                  <span className={styles.apsValue}>{result.aps}</span>
+                  <span className={styles.apsNote}>Based on the 7-level system</span>
                 </div>
               </div>
 
-              {/* Universities Section */}
-              <div className={styles.unisSection}>
-                <h3>
-                  <i className="fas fa-building-columns"></i> Universities you qualify for
-                </h3>
+              <div className={styles.blockSection}>
+                <h3><i className="fas fa-building-columns"></i> Universities you qualify for</h3>
                 {result.unis.length > 0 ? (
                   <div className={styles.unisGrid}>
                     {result.unis.map((uni, idx) => (
-                      <button
-                        key={idx}
-                        className={styles.uniButton}
+                      <button key={idx} className={styles.uniButton}
                         onClick={() => handleUniversityClick(uni)}
-                        title={`Visit ${uni} official website`}
-                      >
-                        <i className="fas fa-external-link-alt"></i>
+                        title={`Visit ${uni} official website`}>
                         <span>{uni}</span>
+                        <i className="fas fa-arrow-up-right-from-square"></i>
                       </button>
                     ))}
                   </div>
                 ) : (
                   <div className={styles.noResultBox}>
-                    <i className="fas fa-exclamation-triangle"></i>
-                    <p>Based on your results, please consider TVET colleges or foundation programmes.</p>
-                    <a href="#contact" className="btn-outline" style={{ marginTop: '1rem' }}>
-                      Talk to a mentor
-                    </a>
+                    <i className="fas fa-circle-info"></i>
+                    <p>Based on your results, consider TVET colleges or foundation programmes.</p>
+                    <a href="#contact" className="btn-outline" style={{ marginTop: '1rem' }}>Talk to a mentor</a>
                   </div>
                 )}
               </div>
 
-              {/* Qualifications Section */}
               {result.courses.length > 0 && (
-                <div className={styles.coursesSection}>
-                  <h3>
-                    <i className="fas fa-book-open"></i> Suggested qualifications
-                  </h3>
+                <div className={styles.blockSection}>
+                  <h3><i className="fas fa-book-open"></i> Suggested qualifications</h3>
                   <div className={styles.coursesGrid}>
                     {result.courses.map((course, idx) => (
-                      <button
-                        key={idx}
-                        className={styles.courseButton}
-                        onClick={() => handleCourseClick(course)}
-                      >
-                        <i className="fas fa-info-circle"></i>
+                      <button key={idx} className={styles.courseButton}
+                        onClick={() => handleCourseClick(course)}>
                         <span>{course}</span>
                         <i className="fas fa-chevron-right"></i>
                       </button>
@@ -261,17 +199,15 @@ const Compass = () => {
                 </div>
               )}
 
-              {/* Disclaimer */}
               <div className={styles.disclaimer}>
                 <i className="fas fa-info-circle"></i>
-                <p>This is a guide only. Always check with each institution for their specific requirements and application deadlines.</p>
+                <p>This is a guide only. Always confirm requirements and application deadlines with each institution.</p>
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* Course Details Modal */}
       {showModal && selectedCourse && (
         <div className={styles.modalOverlay} onClick={closeModal}>
           <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
@@ -296,9 +232,7 @@ const Compass = () => {
               </div>
             </div>
             <div className={styles.modalFooter}>
-              <button className="btn-outline" onClick={closeModal}>
-                Close
-              </button>
+              <button className="btn-outline" onClick={closeModal}>Close</button>
             </div>
           </div>
         </div>

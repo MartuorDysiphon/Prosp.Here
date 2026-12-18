@@ -1,166 +1,174 @@
-.compassWrap {
-  background: #fff;
-}
-
 .header {
-  text-align: center;
-  margin-bottom: 2.5rem;
+  max-width: 620px;
+  margin-bottom: 35px;
 }
 
-.compassInner {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  padding: clamp(2rem, 4vw, 3rem);
+.card {
+  padding: clamp(26px, 3.5vw, 38px);
+
+  background: var(--card);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
 .subjectsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 13px;
+  margin-bottom: 26px;
 }
 
 .subjectGroup {
-  background: #fff;
-  border-radius: var(--radius-md);
-  padding: 1rem 1.2rem;
+  padding: 14px 16px;
+
+  background: var(--bg);
   border: 1px solid var(--border);
-  transition: var(--transition);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
 }
 
-.subjectGroup:hover {
-  border-color: var(--brand);
-}
-
+.subjectGroup:hover,
 .subjectGroup:focus-within {
   border-color: var(--brand);
 }
 
 .subjectHeader {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.4rem;
+  justify-content: space-between;
+  margin-bottom: 5px;
 }
 
 .subjectHeader label {
-  font-size: 0.65rem;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 1.9px;
   text-transform: uppercase;
   color: var(--brand);
 }
 
 .removeBtn {
-  background: none;
-  border: none;
+  padding: 2px 6px;
+
+  font-size: 11px;
   color: var(--muted);
   cursor: pointer;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.4rem;
+  background: none;
+  border: none;
   border-radius: 50%;
-  transition: var(--transition);
 }
 
 .removeBtn:hover {
   color: var(--brand);
-  background: rgba(232, 133, 0, 0.1);
+  background: rgba(223, 122, 16, 0.1);
 }
 
 .subjectSelect,
 .subjectPercent {
   width: 100%;
-  background: transparent;
-  border: none;
+  padding: 4px 0;
+
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink);
-  padding: 0.3rem 0;
+  background: transparent;
+  border: none;
   outline: none;
 }
 
 .subjectPercent {
+  margin-top: 7px;
+  padding-top: 7px;
   border-top: 1px solid var(--border);
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
 }
 
 .subjectPercent::placeholder {
-  color: var(--muted);
   font-weight: 400;
+  color: var(--muted);
 }
 
 .actionButtons {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
   align-items: center;
-  justify-content: center;
+  gap: 11px;
 }
 
-/* Results Card */
-.resultsCard {
-  background: #fff;
-  border-radius: var(--radius-md);
-  margin-top: 2rem;
+.results {
+  margin-top: 29px;
   animation: slideUp 0.4s ease;
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-.tableSection {
-  margin-bottom: 2rem;
+.tableSection,
+.blockSection {
+  margin-bottom: 29px;
 }
 
 .tableSection h3,
-.unisSection h3,
-.coursesSection h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--forest);
-  margin-bottom: 1rem;
+.blockSection h3 {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 9px;
+  margin: 0 0 14px;
+
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tableSection h3 i,
+.blockSection h3 i {
+  font-size: 14px;
+  color: var(--brand);
 }
 
 .tableWrapper {
   overflow-x: auto;
-  border-radius: var(--radius-md);
   border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .resultsTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+
+  font-size: 13px;
+  background: #fff;
 }
 
 .resultsTable th {
-  background: var(--cream);
-  padding: 0.9rem 1rem;
-  text-align: left;
+  padding: 11px 15px;
+
+  font-size: 12px;
   font-weight: 600;
-  color: var(--forest);
+  letter-spacing: 0.6px;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
 .resultsTable td {
-  padding: 0.8rem 1rem;
+  padding: 10px 15px;
+
+  color: var(--ink-2);
   border-bottom: 1px solid var(--border);
-  color: var(--ink-light);
 }
 
 .resultsTable tr:last-child td {
@@ -168,78 +176,74 @@
 }
 
 .levelBadge {
-  display: inline-block;
-  color: var(--forest);
-  padding: 0.2rem 0.6rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
+  color: var(--brand);
 }
 
 .apsSummary {
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.5rem;
-  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 13px 19px;
+
+  background: var(--brand-soft);
+  border: 1px solid #f0dcbe;
+  border-radius: var(--radius-md);
 }
 
 .apsLabel {
+  font-size: 13px;
   font-weight: 600;
-  font-size: 0.9rem;
   color: var(--ink);
 }
 
 .apsValue {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 600;
   line-height: 1;
   color: var(--brand);
 }
 
 .apsNote {
-  font-size: 0.7rem;
-  color: var(--muted);
   margin-left: auto;
-}
 
-.unisSection,
-.coursesSection {
-  margin-bottom: 2rem;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .unisGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 11px;
 }
 
 .uniButton {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 15px;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink-2);
+  cursor: pointer;
   background: #fff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-light);
-  cursor: pointer;
-  transition: var(--transition);
-  text-align: left;
-  width: 100%;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
 }
 
 .uniButton i {
+  font-size: 11px;
   color: var(--brand);
-  font-size: 0.8rem;
   opacity: 0.7;
 }
 
@@ -249,8 +253,8 @@
 
 .uniButton:hover {
   border-color: var(--brand);
-  transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .uniButton:hover i {
@@ -260,231 +264,160 @@
 .coursesGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 10px;
 }
 
-.courseCard {
+.courseButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 9px;
+  padding: 8px 16px;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 0.5rem 1.2rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-light);
+  transition: all 0.2s ease;
 }
 
-.courseCard i {
+.courseButton i {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.courseButton:hover {
+  color: var(--ink);
+  border-color: var(--brand);
+}
+
+.courseButton:hover i {
   color: var(--brand);
-  font-size: 0.8rem;
 }
 
 .noResultBox {
+  padding: 29px;
+
   text-align: center;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 2rem;
 }
 
 .noResultBox i {
-  font-size: 2rem;
+  margin-bottom: 11px;
+
+  font-size: 24px;
   color: var(--brand);
-  margin-bottom: 1rem;
 }
 
 .noResultBox p {
-  color: var(--ink-light);
-  margin-bottom: 0.5rem;
+  margin: 0;
+
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 .disclaimer {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  padding: 0.8rem 1.2rem;
-  border-radius: var(--radius-sm);
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
+  gap: 11px;
+  padding: 11px 16px;
+
+  font-size: 12px;
   color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .disclaimer i {
   color: var(--brand);
-  font-size: 1rem;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .subjectsGrid {
-    grid-template-columns: 1fr;
-  }
-  
-  .apsSummary {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .apsNote {
-    margin-left: 0;
-  }
-  
-  .unisGrid {
-    grid-template-columns: 1fr;
-  }
-  
-  .resultsTable th,
-  .resultsTable td {
-    padding: 0.6rem 0.8rem;
-  }
-  
-  .resultsTable {
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .compassInner {
-    padding: 1.2rem;
-  }
-  
-  .actionButtons {
-    flex-direction: column;
-  }
-  
-  .actionButtons button {
-    width: 100%;
-    justify-content: center;
-  }
-  
-  .tableSection h3,
-  .unisSection h3,
-  .coursesSection h3 {
-    font-size: 1rem;
-  }
-}
-
-/* Course Buttons */
-.courseButton {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 0.6rem 1.2rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-light);
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.courseButton:hover {
-  border-color: var(--brand);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.courseButton i:first-child {
-  color: var(--brand);
-  font-size: 0.9rem;
-}
-
-.courseButton i:last-child {
-  color: var(--muted);
-  font-size: 0.7rem;
-  margin-left: auto;
-}
-
-.courseButton:hover i:last-child {
-  color: var(--brand);
-  transform: translateX(2px);
-}
-
-/* Modal Styles */
 .modalOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 31, 26, 0.8);
-  backdrop-filter: blur(4px);
+  inset: 0;
   z-index: 2000;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 16px;
+
+  background: rgba(23, 43, 37, 0.6);
+  backdrop-filter: blur(4px);
 }
 
 .modalContent {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  max-width: 600px;
   width: 100%;
+  max-width: 560px;
   max-height: 85vh;
   overflow-y: auto;
+
+  background: #fff;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  animation: modalSlideIn 0.3s ease;
+  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes modalSlideIn {
+@keyframes modalIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem 1.5rem;
-  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+
   background: #fff;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .modalHeader h3 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--forest);
   margin: 0;
+
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .modalClose {
-  background: none;
-  border: none;
-  font-size: 1.2rem;
+  padding: 5px;
+
+  font-size: 16px;
   color: var(--muted);
   cursor: pointer;
-  padding: 0.4rem;
-  border-radius: 50%;
-  transition: var(--transition);
+  background: none;
+  border: none;
 }
 
 .modalClose:hover {
   color: var(--brand);
-  background: var(--cream);
 }
 
 .modalBody {
-  padding: 1.5rem;
+  padding: 21px 22px;
 }
 
 .modalSection {
-  margin-bottom: 1.5rem;
+  margin-bottom: 19px;
 }
 
 .modalSection:last-child {
@@ -492,49 +425,170 @@
 }
 
 .modalSection h4 {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  color: var(--forest);
-  margin-bottom: 0.6rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
+  margin: 0 0 6px;
+
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .modalSection h4 i {
+  font-size: 14px;
   color: var(--brand);
-  font-size: 1rem;
-  width: 1.2rem;
 }
 
 .modalSection p {
-  font-size: 0.9rem;
-  color: var(--ink-light);
-  line-height: 1.6;
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
 }
 
 .modalFooter {
-  padding: 1rem 1.5rem 1.5rem;
-  border-top: 1px solid var(--border);
   display: flex;
   justify-content: flex-end;
+  padding: 14px 22px 19px;
+
+  border-top: 1px solid var(--border);
 }
 
-/* Responsive modal */
+@media (max-width: 768px) {
+  .header {
+    margin-bottom: 29px;
+  }
+
+  .subjectsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .unisGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
-  .modalContent {
-    max-width: 95%;
+  .actionButtons {
+    flex-direction: column;
+    align-items: stretch;
   }
-  
-  .modalHeader h3 {
-    font-size: 1.1rem;
-  }
-  
-  .modalSection p {
-    font-size: 0.85rem;
-  }
-  
-  .courseButton {
+
+  .actionButtons button {
     width: 100%;
+  }
+
+  .apsSummary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .apsNote {
+    margin-left: 0;
+  }
+
+  .coursesGrid {
+    flex-direction: column;
+  }
+
+  .courseButton {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .tableSection h3,
+  .blockSection h3 {
+    font-size: 16px;
+  }
+
+  .resultsTable th,
+  .resultsTable td {
+    padding: 9px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+  }
+
+  .subjectsGrid,
+  .unisGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subjectsGrid {
+    gap: 11px;
+    margin-bottom: 22px;
+  }
+
+  .results {
+    margin-top: 24px;
+  }
+
+  .noResultBox {
+    padding: 22px 16px;
+  }
+
+  .disclaimer {
+    align-items: flex-start;
+  }
+
+  .modalOverlay {
+    padding: 12px;
+  }
+
+  .modalContent {
+    max-height: 90vh;
+  }
+
+  .modalHeader {
+    padding: 14px 16px;
+  }
+
+  .modalHeader h3 {
+    font-size: 16px;
+  }
+
+  .modalBody {
+    padding: 18px 16px;
+  }
+
+  .modalSection p {
+    font-size: 13px;
+  }
+
+  .modalFooter {
+    padding: 12px 16px 16px;
+  }
+
+  .modalFooter button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 375px) {
+  .card {
+    padding: 14px;
+  }
+  .subjectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultsTable {
+    font-size: 12px;
+  }
+
+  .resultsTable th,
+  .resultsTable td {
+    padding: 8px 10px;
+  }
+
+  .apsValue {
+    font-size: 24px;
   }
 }

@@ -1,45 +1,42 @@
 import React from 'react';
 import styles from './Hero.module.css';
+import roadImage from '../../assets/road.png';
 
-const Hero = () => {
-  const handleScroll = (e, href) => {
-    e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      const navbar = document.querySelector('.navbar');
-      const navbarHeight = navbar?.offsetHeight || 72;
-      const top = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
+const scrollToSection = (e, id) => {
+  e.preventDefault();
+  document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
-  return (
-    <section id="home" className={styles.hero}>
-      <div className={styles.heroBgPattern}></div>
-      <div className="container">
-        <div className={styles.heroGrid}>
-          <div className={styles.heroContent}>
-            <div className="label-tag"> RSA Accounting NGO</div>
-            <h1>Financial Career <span className={styles.heroHighlight}>with clarity</span></h1>
-            <p className={styles.heroDescription}>Helping Individuals build successful careers in finance and accounting through Varsity Compass, 
-              live virtual sessions, and mentorship from professionals connected to PROSP.HERE and . Gain real guidance, industry insight, and support in 
-              one trusted space built for future finance professionals.</p>
-            <div className={styles.heroCtas}>
-              <a href="#compass" className="btn-primary" onClick={(e) => handleScroll(e, '#compass')}>
-                <i className="fas fa-graduation-cap"></i> Varsity Compass
-              </a>
-              <a href="#sessions" className="btn-outline" onClick={(e) => handleScroll(e, '#sessions')}>
-                <i className="fas fa-video"></i> View sessions
-              </a>
-            </div>
+const Hero = () => (
+  <section id="home" className={styles.hero}>
+    <div className="container">
+      <div className={styles.heroGrid}>
+        <div className={styles.heroCopy}>
+          A South African non-profit for students
+          <h1 className={styles.title}>Your route into a career, whatever you study.</h1>
+          <p className={styles.description}>
+            Prosp.Here connects students with bursaries, university guidance,
+            free live sessions and mentors already working in industry.
+            From Wits to Mthatha, Kimberley to Limpopo.
+          </p>
+          <div className={styles.ctas}>
+            <a href="#compass" className="btn-primary" onClick={(e) => scrollToSection(e, '#compass')}>
+              Try Varsity Compass
+            </a>
+            <a href="#about" className="btn-outline" onClick={(e) => scrollToSection(e, '#about')}>
+              How we work
+            </a>
           </div>
-          <div className={`${styles.heroVisualWrap} reveal`}>
-            <div className={styles.heroVisual}></div>
+        </div>
+        <div className={styles.heroVisual}>
+          <img src={roadImage} alt="Students on the road into their careers" fetchpriority="high" decoding="async" />
+          <div className={styles.floatChip}>
+            <span>Mentorship, without gatekeeping</span>
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
