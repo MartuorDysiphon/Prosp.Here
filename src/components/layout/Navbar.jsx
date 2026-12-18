@@ -11,7 +11,7 @@ const Navbar = ({ activeSection }) => {
   const [showSignInModal, setShowSignInModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [signInTab, setSignInTab] = useState('signin');
-  const { isSignedIn, user } = useUser();
+  const { isSignedIn } = useUser();
   const { signOut } = useClerk();
 
   useEffect(() => {
@@ -40,12 +40,6 @@ const Navbar = ({ activeSection }) => {
     setSignInTab(tab);
     setShowSignInModal(true);
     closeMobileMenu();
-  };
-
-  const getInitials = () => {
-    const firstName = user?.firstName || '';
-    const lastName = user?.lastName || '';
-    return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
   };
 
   const navLinks = [
